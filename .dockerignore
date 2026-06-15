@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.git
+.gitignore
+data/history.db
+models/preprocessor.joblib
+models/xgboost_model.joblib
+models/metrics.json
+.system_generated/
+*.log

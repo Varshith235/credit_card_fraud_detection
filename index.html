@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Powered Credit Card Fraud Detection System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Google Fonts: Outfit and Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS Styling -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-theme-main text-theme-muted">
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar Navigation -->
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="position-sticky pt-3 h-100 d-flex flex-column">
+                    <div class="px-3 py-2 mb-3 d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <i class="fa-solid fa-shield-halved text-primary-blue fs-3 me-2"></i>
+                            <span class="fs-4 fw-bold font-outfit text-theme-main">Aegis<span class="text-primary-blue">ML</span></span>
+                        </div>
+                        <!-- Light/Dark Mode Toggle in Sidebar -->
+                        <div class="theme-toggle-btn" id="theme-toggle" title="Toggle Light/Dark Mode">
+                            <i class="fa-solid fa-sun" id="theme-icon"></i>
+                        </div>
+                    </div>
+                    
+                    <ul class="nav flex-column px-2 gap-1 flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" data-section="home">
+                                <i class="fa-solid fa-house me-2"></i> Home
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="about">
+                                <i class="fa-solid fa-circle-info me-2"></i> About Project
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="detection">
+                                <i class="fa-solid fa-credit-card me-2"></i> Fraud Detection
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="dashboard">
+                                <i class="fa-solid fa-chart-line me-2"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="admin">
+                                <i class="fa-solid fa-user-shield me-2"></i> Admin Panel
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="contact">
+                                <i class="fa-solid fa-envelope me-2"></i> Contact
+                            </a>
+                        </li>
+                    </ul>
+                    
+                    <div class="sidebar-footer p-3 mt-auto text-center border-top border-theme">
+                        <small class="text-muted">AegisML Security</small><br>
+                        <small class="text-muted">&copy; 2026</small>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Mobile Top Navbar -->
+            <header class="navbar navbar-dark sticky-top bg-theme-main p-0 shadow d-md-none w-100 border-bottom border-theme">
+                <a class="navbar-brand col-md-3 col-lg-2 me-0 px-3 fs-6 fw-bold font-outfit text-theme-main" href="#">
+                    <i class="fa-solid fa-shield-halved text-primary-blue me-1"></i> AegisML
+                </a>
+                <button class="navbar-toggler position-absolute d-md-none collapsed border-0 fs-5" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </header>
+
+            <!-- Main Content Container -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4 main-content">
+                
+                <!-- HOME SECTION -->
+                <section id="home-section" class="app-section fade-in">
+                    <div class="row align-items-center mb-5 hero-row mx-0">
+                        <div class="col-lg-7 px-4">
+                            <span class="badge bg-primary-soft text-primary-blue px-3 py-2 rounded-pill font-outfit mb-3">AI-POWERED FRAUD MITIGATION</span>
+                            <h1 class="display-5 fw-extrabold font-outfit mb-3 text-theme-main leading-tight">
+                                AI Powered Credit Card <br>Fraud Detection System
+                            </h1>
+                            <p class="lead text-theme-muted mb-4 fs-5">
+                                Secure transactions in real time. We leverage advanced machine learning algorithm architectures to analyze metadata signals and flag high-risk credit card threats instantly.
+                            </p>
+                            <div class="d-flex gap-3">
+                                <button class="btn btn-primary-blue px-4 py-2 text-white fw-semibold" onclick="switchSection('detection')">
+                                    Detect Fraud Now
+                                </button>
+                                <button class="btn btn-outline-theme px-4 py-2" onclick="switchSection('about')">
+                                    Learn More
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-lg-5 mt-5 mt-lg-0 text-center position-relative">
+                            <div class="glow-sphere position-absolute start-50 top-50 translate-middle"></div>
+                            <img src="https://img.icons8.com/isometric/512/credit-card.png" class="img-fluid hero-image float-animation" alt="Secure Credit Card" style="max-height: 320px;">
+                        </div>
+                    </div>
+
+                    <!-- Statistics Cards -->
+                    <h3 class="font-outfit fw-bold mb-4">Live System Statistics</h3>
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card glass-card">
+                                <div class="card-body p-4 d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="text-theme-muted text-uppercase mb-1 small">Total Transactions</h6>
+                                        <h2 class="font-outfit fw-bold mb-0 text-theme-main count-up" id="stat-total" data-target="5208">0</h2>
+                                    </div>
+                                    <div class="stats-icon bg-primary-soft text-primary-blue fs-4 p-3 rounded">
+                                        <i class="fa-solid fa-list-check"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card glass-card">
+                                <div class="card-body p-4 d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="text-theme-muted text-uppercase mb-1 small">Genuine Transactions</h6>
+                                        <h2 class="font-outfit fw-bold mb-0 text-green count-up" id="stat-genuine" data-target="4942">0</h2>
+                                    </div>
+                                    <div class="stats-icon bg-green-soft text-green fs-4 p-3 rounded">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card glass-card">
+                                <div class="card-body p-4 d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="text-theme-muted text-uppercase mb-1 small">Fraud Transactions</h6>
+                                        <h2 class="font-outfit fw-bold mb-0 text-red count-up" id="stat-fraud" data-target="266">0</h2>
+                                    </div>
+                                    <div class="stats-icon bg-red-soft text-red fs-4 p-3 rounded">
+                                        <i class="fa-solid fa-triangle-exclamation"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card glass-card">
+                                <div class="card-body p-4 d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="text-theme-muted text-uppercase mb-1 small">Model Accuracy</h6>
+                                        <h2 class="font-outfit fw-bold mb-0 text-primary-blue count-up-float" id="stat-accuracy" data-target="99.4">0.0%</h2>
+                                    </div>
+                                    <div class="stats-icon bg-primary-soft text-primary-blue fs-4 p-3 rounded">
+                                        <i class="fa-solid fa-bullseye"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ABOUT PROJECT SECTION -->
+                <section id="about-section" class="app-section d-none fade-in">
+                    <span class="badge bg-primary-soft text-primary-blue px-3 py-2 rounded-pill font-outfit mb-3">SYSTEM DETAILS</span>
+                    <h2 class="font-outfit fw-bold mb-4">About Project</h2>
+                    
+                    <div class="row g-4 mb-5">
+                        <div class="col-lg-8">
+                            <div class="card bg-theme-card border-theme p-4 mb-4">
+                                <h4 class="font-outfit text-primary-blue mb-3">Credit Card Fraud Ante Enti?</h4>
+                                <p class="text-theme-muted">
+                                    Credit Card Fraud ante customer ki తెలియకుండా, వారి అనుమతి లేకుండా వారి క్రెడిట్ కార్డ్ సమాచారాన్ని దొంగిలించి అనధికార లావాదేవీలు (unauthorized transactions) చేయడం. దీనివల్ల బ్యాంకులు మరియు ఖాతాదారులు పెద్ద ఎత్తున ఆర్థికంగా నష్టపోతారు.
+                                </p>
+                            </div>
+                            
+                            <div class="card bg-theme-card border-theme p-4 mb-4">
+                                <h4 class="font-outfit text-primary-blue mb-3">Banks Ki Enduku Important?</h4>
+                                <p class="text-theme-muted">
+                                    ప్రతి సంవత్సరం బ్యాంకులకు బిలియన్ల కొద్దీ డాలర్లు క్రెడిట్ కార్డ్ మోసాల వల్ల నష్టపోతున్నాయి. మోసపూరిత లావాదేవీలను వెంటనే గుర్తించకపోతే కస్టమర్ల నమ్మకం కోల్పోవడం, చట్టపరమైన సమస్యలు తలెత్తుతాయి. అందుకే బ్యాంకింగ్ వ్యవస్థలో మోసాలను త్వరితగతిన గుర్తించి నిరోధించడం అత్యంత కీలకం.
+                                </p>
+                            </div>
+                            
+                            <div class="card bg-theme-card border-theme p-4">
+                                <h4 class="font-outfit text-primary-blue mb-3">Machine Learning Ela Detect Chestundi?</h4>
+                                <p class="text-theme-muted">
+                                    మెషిన్ లెర్నింగ్ అల్గారిథమ్స్ (ముఖ్యంగా XGBoost) మునుపటి లావాదేవీల డేటాను విశ్లేషించి మోసాలను గుర్తిస్తుంది. ఒక లావాదేవీ జరిగినప్పుడు దాని మొత్తం (Amount), సమయం (Time), మర్చంట్ రకం (Merchant Type), మరియు కస్టమర్ రిస్క్ ప్రొఫైల్స్ ని కేవలం మిల్లీసెకన్లలో పరిశీలించి, అది మోసపూరితమైందా లేక సురక్షితమైందా అని అంచనా వేస్తుంది.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <div class="card bg-theme-card border-theme h-100 p-3">
+                                <div class="card-body">
+                                    <h5 class="card-title font-outfit fw-bold mb-4 text-theme-main text-center">Processing Pipeline</h5>
+                                    
+                                    <div class="row text-center g-3">
+                                        <div class="col-6">
+                                            <div class="p-3 bg-theme-main border-theme rounded h-100">
+                                                <div class="process-step-icon"><i class="fa-solid fa-cloud-arrow-down"></i></div>
+                                                <h6 class="small text-theme-main fw-bold mb-1">Data Collection</h6>
+                                                <span class="text-muted font-xs">Gathering transaction parameters</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-6">
+                                            <div class="p-3 bg-theme-main border-theme rounded h-100">
+                                                <div class="process-step-icon"><i class="fa-solid fa-gears"></i></div>
+                                                <h6 class="small text-theme-main fw-bold mb-1">Data Processing</h6>
+                                                <span class="text-muted font-xs">One-hot encoding & scaling</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-6">
+                                            <div class="p-3 bg-theme-main border-theme rounded h-100">
+                                                <div class="process-step-icon"><i class="fa-solid fa-brain"></i></div>
+                                                <h6 class="small text-theme-main fw-bold mb-1">Model Training</h6>
+                                                <span class="text-muted font-xs">Fitting XGBoost boosting trees</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="col-6">
+                                            <div class="p-3 bg-theme-main border-theme rounded h-100">
+                                                <div class="process-step-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                                                <h6 class="small text-theme-main fw-bold mb-1">Fraud Prediction</h6>
+                                                <span class="text-muted font-xs">Sub-millisecond inference</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FRAUD DETECTION PAGE -->
+                <section id="detection-section" class="app-section d-none fade-in">
+                    <div class="container px-0">
+                        <div class="card glass-card form-card-centered shadow-lg p-3">
+                            <div class="card-body scanner-overlay" id="detection-scanner-container">
+                                <!-- Scanner animation line -->
+                                <div class="scanner-line d-none" id="scanner-line"></div>
+                                
+                                <h3 class="font-outfit fw-bold text-theme-main text-center mb-4"><i class="fa-solid fa-credit-card text-primary-blue me-2"></i>Evaluate Transaction</h3>
+                                
+                                <form id="prediction-form" class="needs-validation" novalidate>
+                                    <div class="mb-3">
+                                        <label for="card_number" class="form-label text-theme-muted small fw-semibold">Card Number</label>
+                                        <input type="text" class="form-control bg-theme-main border-theme text-theme-main" id="card_number" placeholder="Enter card (e.g. 4111-1111-1111-1111)" required>
+                                        <div class="invalid-feedback">Please enter a card number.</div>
+                                    </div>
+                                    
+                                    <!-- Cardholder profile history summary box -->
+                                    <div id="card-profile-box" class="p-3 bg-theme-main border-theme rounded mb-3 d-none">
+                                        <h6 class="font-outfit text-primary-blue small mb-2"><i class="fa-solid fa-id-card me-1"></i>Cardholder Profile</h6>
+                                        <div class="row g-2 font-xs text-theme-muted">
+                                            <div class="col-6">Past Trans: <span id="cp-count" class="text-theme-main fw-bold">0</span></div>
+                                            <div class="col-6">Avg Amt: <span id="cp-avg" class="text-theme-main fw-bold">$0.00</span></div>
+                                            <div class="col-6">Past Frauds: <span id="cp-frauds" class="text-theme-main fw-bold text-red">0</span></div>
+                                            <div class="col-6">Profile Risk: <span id="cp-risk" class="fw-bold">Normal</span></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="amount" class="form-label text-theme-muted small fw-semibold">Transaction Amount ($)</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-theme-main border-theme text-theme-muted">$</span>
+                                            <input type="number" step="0.01" min="0.01" class="form-control bg-theme-main border-theme text-theme-main" id="amount" placeholder="Enter amount (e.g. 250.00)" required>
+                                        </div>
+                                        <div class="invalid-feedback">Please enter a valid amount.</div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="time_of_day" class="form-label text-theme-muted small fw-semibold">Transaction Time (Hour)</label>
+                                        <select class="form-select bg-theme-main border-theme text-theme-main" id="time_of_day" required>
+                                            <option value="" disabled selected>Select hour of transaction...</option>
+                                            <option value="0">12:00 AM (Midnight)</option>
+                                            <option value="1">01:00 AM</option>
+                                            <option value="2">02:00 AM</option>
+                                            <option value="3">03:00 AM</option>
+                                            <option value="4">04:00 AM</option>
+                                            <option value="5">05:00 AM</option>
+                                            <option value="6">06:00 AM</option>
+                                            <option value="7">07:00 AM</option>
+                                            <option value="8">08:00 AM</option>
+                                            <option value="9">09:00 AM</option>
+                                            <option value="10">10:00 AM</option>
+                                            <option value="11">11:00 AM</option>
+                                            <option value="12">12:00 PM (Noon)</option>
+                                            <option value="13">01:00 PM</option>
+                                            <option value="14">02:00 PM</option>
+                                            <option value="15">03:00 PM</option>
+                                            <option value="16">04:00 PM</option>
+                                            <option value="17">05:00 PM</option>
+                                            <option value="18">06:00 PM</option>
+                                            <option value="19">07:00 PM</option>
+                                            <option value="20">08:00 PM</option>
+                                            <option value="21">09:00 PM</option>
+                                            <option value="22">10:00 PM</option>
+                                            <option value="23">11:00 PM</option>
+                                        </select>
+                                        <div class="invalid-feedback">Please select a time hour.</div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="merchant_category" class="form-label text-theme-muted small fw-semibold">Merchant Type</label>
+                                        <select class="form-select bg-theme-main border-theme text-theme-main" id="merchant_category" required>
+                                            <option value="" disabled selected>Select merchant category...</option>
+                                            <option value="Entertainment">Entertainment</option>
+                                            <option value="Food/Dining">Food & Dining</option>
+                                            <option value="Gas/Transport">Gas & Transportation</option>
+                                            <option value="Grocery">Grocery</option>
+                                            <option value="Health/Beauty">Health & Beauty</option>
+                                            <option value="Online Retail">Online Retail</option>
+                                            <option value="Travel">Travel & Lodging</option>
+                                            <option value="Other">Other Services</option>
+                                        </select>
+                                        <div class="invalid-feedback">Please select a merchant.</div>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label for="transaction_type" class="form-label text-theme-muted small fw-semibold">Transaction Type</label>
+                                        <select class="form-select bg-theme-main border-theme text-theme-main" id="transaction_type" required>
+                                            <option value="" disabled selected>Select channel type...</option>
+                                            <option value="Online">Online / Web Purchase</option>
+                                            <option value="In-Store">In-Store POS Terminal</option>
+                                            <option value="ATM">ATM Withdrawal</option>
+                                            <option value="Transfer">Bank Transfer</option>
+                                        </select>
+                                        <div class="invalid-feedback">Please select a transaction type.</div>
+                                    </div>
+                                    
+                                    <!-- Collapsible Advanced: Customer Risk Score -->
+                                    <div class="mb-4">
+                                        <button class="btn btn-sm btn-outline-theme w-100 text-start d-flex justify-content-between align-items-center" type="button" data-bs-toggle="collapse" data-bs-target="#advancedOptions" aria-expanded="false" aria-controls="advancedOptions">
+                                            <span>Advanced Parameters (Optional)</span>
+                                            <i class="fa-solid fa-chevron-down"></i>
+                                        </button>
+                                        <div class="collapse mt-3" id="advancedOptions">
+                                            <div class="p-3 bg-theme-main border-theme rounded">
+                                                <label for="customer_risk_score" class="form-label d-flex justify-content-between text-theme-muted small">
+                                                    <span>Customer Risk Score:</span>
+                                                    <span id="risk-value" class="text-primary-blue fw-bold">50</span>
+                                                </label>
+                                                <input type="range" class="form-range custom-range" min="0" max="100" value="50" id="customer_risk_score">
+                                                <small class="text-muted font-xs">Based on user's past disputes/chargebacks.</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary-blue w-100 py-3 fw-bold uppercase">
+                                        Check Fraud
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- RESULT VIEW SECTION (Dynamic landing from check fraud) -->
+                <section id="result-view-section" class="app-section d-none fade-in">
+                    <div class="form-card-centered">
+                        <div class="card glass-card shadow-lg p-4 text-center">
+                            <div class="card-body">
+                                <h3 class="font-outfit fw-bold text-theme-main mb-4">Risk Analysis Outcome</h3>
+                                
+                                <!-- Result Card -->
+                                <div id="result-card-box" class="p-4 rounded border mb-4 text-center">
+                                    <div id="result-icon" class="fs-1 mb-2"></div>
+                                    <h2 class="font-outfit fw-bold mb-1" id="result-status-text">GENUINE TRANSACTION</h2>
+                                    <p class="small mb-0" id="result-desc-text">Approved</p>
+                                </div>
+                                
+                                <!-- Risk Score Ring -->
+                                <div class="bg-theme-main border-theme rounded p-4 mb-4 text-start">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="text-theme-muted small font-outfit text-uppercase fw-bold">Calculated Risk Index</span>
+                                        <h4 class="font-outfit fw-bold mb-0 text-theme-main" id="result-risk-percent">Fraud Risk: 92%</h4>
+                                    </div>
+                                    <div class="progress progress-bar-height bg-theme-card">
+                                        <div id="result-risk-bar" class="progress-bar bg-primary-blue" role="progressbar" style="width: 50%"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Transaction details table -->
+                                <div class="table-responsive mb-4">
+                                    <table class="table table-navy align-middle text-start table-sm">
+                                        <tbody>
+                                            <tr>
+                                                <td class="small text-muted">Card Number</td>
+                                                <td class="font-outfit text-theme-main" id="r-card">N/A</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="small text-muted">Amount</td>
+                                                <td class="font-outfit text-theme-main" id="r-amount">$0.00</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="small text-muted">Hour</td>
+                                                <td class="font-outfit text-theme-main" id="r-time">0</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="small text-muted">Merchant</td>
+                                                <td class="font-outfit text-theme-main" id="r-merchant">N/A</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="small text-muted">Type</td>
+                                                <td class="font-outfit text-theme-main" id="r-type">N/A</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-outline-theme w-50 py-2" onclick="switchSection('detection')">
+                                        <i class="fa-solid fa-arrow-left me-2"></i>New Scan
+                                    </button>
+                                    <button class="btn btn-primary-blue w-50 py-2" id="btn-pdf-export-2">
+                                        <i class="fa-solid fa-file-pdf me-2"></i>Download PDF Report
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ANALYTICS DASHBOARD SECTION -->
+                <section id="dashboard-section" class="app-section d-none fade-in">
+                    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                        <div>
+                            <span class="badge bg-primary-soft text-primary-blue px-3 py-2 rounded-pill font-outfit mb-2">METRIC ENGINE</span>
+                            <h2 class="font-outfit fw-bold mb-0">Analytics Dashboard</h2>
+                        </div>
+                        <button class="btn btn-outline-theme btn-sm" onclick="fetchMetricsAndRenderCharts()">
+                            <i class="fa-solid fa-arrows-rotate me-1"></i> Refresh
+                        </button>
+                    </div>
+
+                    <!-- Statistics Cards -->
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card bg-theme-card border-theme p-3 text-center">
+                                <small class="text-theme-muted text-uppercase mb-1">Total Transactions</small>
+                                <h3 class="font-outfit fw-bold text-theme-main" id="dash-total">0</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card bg-theme-card border-theme p-3 text-center">
+                                <small class="text-theme-muted text-uppercase mb-1">Genuine Count</small>
+                                <h3 class="font-outfit fw-bold text-green" id="dash-genuine">0</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card bg-theme-card border-theme p-3 text-center">
+                                <small class="text-theme-muted text-uppercase mb-1">Fraud Count</small>
+                                <h3 class="font-outfit fw-bold text-red" id="dash-fraud">0</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card bg-theme-card border-theme p-3 text-center">
+                                <small class="text-theme-muted text-uppercase mb-1">Accuracy</small>
+                                <h3 class="font-outfit fw-bold text-primary-blue" id="dash-accuracy">0.0%</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Grid -->
+                    <div class="row g-4 mb-5">
+                        <div class="col-lg-6">
+                            <div class="card bg-theme-card border-theme p-4 h-100">
+                                <h5 class="card-title font-outfit fw-bold text-theme-main mb-4"><i class="fa-solid fa-chart-pie text-primary-blue me-2"></i>Fraud vs Genuine Ratio</h5>
+                                <div style="position: relative; height: 260px;" class="d-flex justify-content-center">
+                                    <canvas id="ratioChart" style="max-width: 260px;"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="card bg-theme-card border-theme p-4 h-100">
+                                <h5 class="card-title font-outfit fw-bold text-theme-main mb-4"><i class="fa-solid fa-chart-bar text-primary-blue me-2"></i>Monthly Frauds</h5>
+                                <div style="position: relative; height: 260px;">
+                                    <canvas id="monthlyFraudChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-12">
+                            <div class="card bg-theme-card border-theme p-4">
+                                <h5 class="card-title font-outfit fw-bold text-theme-main mb-4"><i class="fa-solid fa-chart-line text-primary-blue me-2"></i>Fraud Trend Analysis</h5>
+                                <div style="position: relative; height: 280px;">
+                                    <canvas id="trendChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Power BI Embedded Container -->
+                        <div class="col-12">
+                            <div class="card glass-card p-4 text-center">
+                                <div class="py-5">
+                                    <i class="fa-solid fa-chart-area fs-1 text-primary-blue mb-3 opacity-25"></i>
+                                    <h4 class="font-outfit fw-bold">Power BI Embedded Dashboard Container</h4>
+                                    <p class="text-theme-muted mx-auto max-width-p mb-4">
+                                        Integrate native Power BI visual dashboards directly using Azure client configurations.
+                                    </p>
+                                    
+                                    <!-- Simulated Iframe -->
+                                    <div class="pbi-simulated-iframe mx-auto border border-theme rounded overflow-hidden p-3 bg-theme-main d-none" id="pbi-mock">
+                                        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-theme">
+                                            <span class="text-theme-muted small"><i class="fa-solid fa-signal text-primary-blue me-2"></i>Active Power BI Service Instance</span>
+                                            <span class="badge bg-primary-blue text-white btn-sm">Synced</span>
+                                        </div>
+                                        <div class="row g-3 text-start">
+                                            <div class="col-md-4">
+                                                <div class="p-3 bg-theme-card border-theme rounded">
+                                                    <small class="text-theme-muted">Chargeback Rate</small>
+                                                    <h4 class="font-outfit fw-bold text-theme-main mt-1">0.12%</h4>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="p-3 bg-theme-card border-theme rounded">
+                                                    <small class="text-theme-muted">Avg Fraud Amount</small>
+                                                    <h4 class="font-outfit fw-bold text-red mt-1">$341.20</h4>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="p-3 bg-theme-card border-theme rounded">
+                                                    <small class="text-theme-muted">Losses Preempted</small>
+                                                    <h4 class="font-outfit fw-bold text-green mt-1">$84,102.50</h4>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <button class="btn btn-outline-theme px-4" id="btn-toggle-pbi" onclick="togglePBIMock()">
+                                        Load Simulated Embedded Dashboard
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ADMIN PANEL SECTION -->
+                <section id="admin-section" class="app-section d-none fade-in">
+                    <!-- Simple authentication gate -->
+                    <div id="admin-auth-gate" class="form-card-centered py-5">
+                        <div class="card glass-card p-4 text-center">
+                            <div class="card-body">
+                                <i class="fa-solid fa-user-lock fs-1 text-primary-blue mb-3"></i>
+                                <h4 class="font-outfit fw-bold text-theme-main">Admin Authentication</h4>
+                                <p class="text-theme-muted small mb-4">Simulate administrative gate validation to unlock file uploads, model retraining, and log databases.</p>
+                                <button class="btn btn-primary-blue w-100 py-2 fw-semibold" onclick="simulateAdminLogin()">
+                                    Unlock Admin Panel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Secured admin panel elements -->
+                    <div id="admin-secured-panel" class="d-none">
+                        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                            <div>
+                                <span class="badge bg-primary-soft text-primary-blue px-3 py-2 rounded-pill font-outfit mb-2">SYSTEM CONSOLE</span>
+                                <h2 class="font-outfit fw-bold mb-0">Administrative Control Center</h2>
+                            </div>
+                            <button class="btn btn-outline-theme btn-sm" onclick="simulateAdminLogout()">
+                                <i class="fa-solid fa-right-from-bracket me-1"></i> Lock Panel
+                            </button>
+                        </div>
+                        
+                        <div class="row g-4 mb-5">
+                            <!-- Upload -->
+                            <div class="col-lg-6">
+                                <div class="card bg-theme-card border-theme h-100">
+                                    <div class="card-body p-4">
+                                        <h5 class="font-outfit fw-bold text-theme-main mb-3"><i class="fa-solid fa-file-csv text-primary-blue me-2"></i>Upload Dataset</h5>
+                                        <p class="text-theme-muted small">Select or drop a new credit card dataset CSV. Headers must contain: <code>Transaction_Amount</code>, <code>Transaction_Time</code>, <code>Merchant_Category</code>, <code>Transaction_Type</code>, <code>Customer_Risk_Score</code>, and <code>Class</code>.</p>
+                                        
+                                        <div id="drag-drop-area" class="border border-dashed rounded p-4 text-center border-theme bg-theme-main cursor-pointer mb-3 transition-hover">
+                                            <i class="fa-solid fa-cloud-arrow-up fs-2 text-primary-blue mb-2"></i>
+                                            <p class="mb-1 text-theme-main small">Drag & drop your CSV file here, or <span class="text-primary-blue">browse</span></p>
+                                            <small class="text-theme-muted block">Maximum size: 16 MB</small>
+                                            <input type="file" id="dataset-file" class="d-none" accept=".csv">
+                                        </div>
+                                        
+                                        <div id="upload-status" class="alert d-none small"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Retrain -->
+                            <div class="col-lg-6">
+                                <div class="card bg-theme-card border-theme h-100">
+                                    <div class="card-body p-4 d-flex flex-column">
+                                        <h5 class="font-outfit fw-bold text-theme-main mb-3"><i class="fa-solid fa-dumbbell text-primary-blue me-2"></i>Retrain Model</h5>
+                                        <p class="text-theme-muted small">Fit a new XGBoost model using the uploaded active CSV file. Retraining evaluates performance splits dynamically and generates updated scoring models.</p>
+                                        
+                                        <button class="btn btn-primary-blue w-100 py-3 fw-bold mt-auto" id="btn-retrain" onclick="triggerRetrain()">
+                                            Execute Retraining Loop
+                                        </button>
+                                        
+                                        <!-- Retrain logs console -->
+                                        <div id="retrain-console" class="bg-theme-main p-3 border-theme rounded font-monospace small mt-3 text-start text-theme-muted d-none" style="max-height: 150px; overflow-y: auto;">
+                                            <p class="mb-1 text-primary-blue">> Retrain sequence initiated...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Logs table -->
+                        <div class="card bg-theme-card border-theme">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                                    <h5 class="font-outfit fw-bold text-theme-main mb-0"><i class="fa-solid fa-list-ul text-primary-blue me-2"></i>Log History Database</h5>
+                                    <button class="btn btn-outline-theme btn-sm" onclick="exportHistoryExcel()">
+                                        <i class="fa-solid fa-file-excel me-1 text-green"></i> Export Excel
+                                    </button>
+                                </div>
+                                
+                                <!-- Filters -->
+                                <div class="row g-2 mb-3">
+                                    <div class="col-md-6">
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-theme-main border-theme text-theme-muted"><i class="fa-solid fa-magnifying-glass"></i></span>
+                                            <input type="text" id="history-search" class="form-control bg-theme-main border-theme text-theme-main" placeholder="Search by Merchant or Type...">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <select id="history-filter-class" class="form-select bg-theme-main border-theme text-theme-main">
+                                            <option value="">All Transactions</option>
+                                            <option value="0">Genuine Only</option>
+                                            <option value="1">Fraud Only</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <button class="btn btn-outline-theme w-100" onclick="fetchHistory(true)">Apply Filter</button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Table -->
+                                <div class="table-responsive">
+                                    <table class="table table-navy align-middle text-start">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Timestamp</th>
+                                                <th>Card Number</th>
+                                                <th>Amount</th>
+                                                <th>Merchant</th>
+                                                <th>Type</th>
+                                                <th>Risk Score</th>
+                                                <th>Status</th>
+                                                <th>Risk Index</th>
+                                                <th>Report</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="history-table-body">
+                                            <tr>
+                                                <td colspan="10" class="text-center py-4 text-theme-muted">No records found.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <!-- Pagination -->
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <small class="text-theme-muted" id="history-pagination-info">Showing 0 of 0 entries</small>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-outline-theme btn-sm" id="btn-prev-page" onclick="changePage(-1)" disabled>Previous</button>
+                                        <button class="btn btn-outline-theme btn-sm" id="btn-next-page" onclick="changePage(1)" disabled>Next</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CONTACT SECTION -->
+                <section id="contact-section" class="app-section d-none fade-in">
+                    <span class="badge bg-primary-soft text-primary-blue px-3 py-2 rounded-pill font-outfit mb-3">GET IN TOUCH</span>
+                    <h2 class="font-outfit fw-bold mb-4">Contact</h2>
+                    
+                    <div class="row g-4">
+                        <div class="col-lg-5">
+                            <div class="card bg-theme-card border-theme h-100 p-3">
+                                <div class="card-body">
+                                    <h4 class="font-outfit fw-bold text-theme-main mb-4">Team Details</h4>
+                                    <p class="text-theme-muted">Developed by the security response team at AegisML. Feel free to contact us regarding audits or deployment options.</p>
+                                    
+                                    <hr class="border-theme my-4">
+                                    
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="fa-solid fa-users text-primary-blue fs-5 me-3"></i>
+                                        <div>
+                                            <h6 class="mb-0 text-theme-main">Aegis Cybersecurity Division</h6>
+                                            <small class="text-muted">Research Lab</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="fa-solid fa-envelope text-primary-blue fs-5 me-3"></i>
+                                        <div>
+                                            <h6 class="mb-0 text-theme-main">Email Address</h6>
+                                            <small class="text-muted">support@aegisml.corp</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex align-items-center">
+                                        <i class="fa-solid fa-phone text-primary-blue fs-5 me-3"></i>
+                                        <div>
+                                            <h6 class="mb-0 text-theme-main">Phone Number</h6>
+                                            <small class="text-muted">+1 (800) 555-0199</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-7">
+                            <div class="card bg-theme-card border-theme p-3">
+                                <div class="card-body">
+                                    <h4 class="font-outfit fw-bold text-theme-main mb-4">Feedback Form</h4>
+                                    
+                                    <form id="feedback-form" onsubmit="handleFeedbackSubmit(event)">
+                                        <div class="row g-3 mb-3">
+                                            <div class="col-md-6">
+                                                <label for="feedback-name" class="form-label text-theme-muted small">Full Name</label>
+                                                <input type="text" class="form-control bg-theme-main border-theme text-theme-main" id="feedback-name" placeholder="John Doe" required>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="feedback-email" class="form-label text-theme-muted small">Email Address</label>
+                                                <input type="email" class="form-control bg-theme-main border-theme text-theme-main" id="feedback-email" placeholder="john@company.com" required>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="feedback-subject" class="form-label text-theme-muted small">Subject</label>
+                                            <input type="text" class="form-control bg-theme-main border-theme text-theme-main" id="feedback-subject" placeholder="Subject description..." required>
+                                        </div>
+                                        <div class="mb-4">
+                                            <label for="feedback-message" class="form-label text-theme-muted small">Message</label>
+                                            <textarea class="form-control bg-theme-main border-theme text-theme-main" id="feedback-message" rows="4" placeholder="Type your message here..." required></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary-blue px-4 py-2 font-outfit text-white">
+                                            Submit Feedback
+                                        </button>
+                                    </form>
+                                    <div id="feedback-success" class="alert alert-success d-none mt-3">
+                                        Feedback received! Thank you for helping us audit system security parameters.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Premium Fraud Alert Popup Modal -->
+    <div class="modal fade" id="fraudAlertModal" tabindex="-1" aria-labelledby="fraudAlertModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-glass text-white pulse-glowing-red">
+                <div class="modal-header border-0 pb-0 justify-content-end">
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <i class="fa-solid fa-circle-exclamation text-red fs-1 mb-3 animate-bounce" style="font-size: 4rem !important;"></i>
+                    <h3 class="font-outfit fw-bold text-red mb-2">CRITICAL FRAUD THREAT DETECTED</h3>
+                    <p class="text-theme-main mb-4" id="modal-fraud-desc">Transaction blocked. Threat probability is extremely high.</p>
+                    
+                    <div class="row g-2 text-start bg-theme-main border-theme rounded p-3 mb-4 text-theme-muted small">
+                        <div class="col-6"><strong>Amount:</strong> <span id="m-amount">$0.00</span></div>
+                        <div class="col-6"><strong>Time Hour:</strong> <span id="m-time">0</span></div>
+                        <div class="col-6"><strong>Merchant:</strong> <span id="m-merchant">N/A</span></div>
+                        <div class="col-6"><strong>Risk Index:</strong> <span id="m-risk" class="text-red fw-bold">0%</span></div>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-outline-light w-50" data-bs-dismiss="modal">Close</button>
+                        <button class="btn btn-danger w-50 py-2" id="btn-pdf-export-modal">
+                            <i class="fa-solid fa-file-pdf me-1"></i>Download PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom JS Functionality -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
